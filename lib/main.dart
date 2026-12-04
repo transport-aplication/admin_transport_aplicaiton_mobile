@@ -170,8 +170,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                 : 'Sembunyikan kata sandi',
                             icon: Icon(
                               obscure
-                                  ? Icons.visibility_outlined
-                                  : Icons.visibility_off_outlined,
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
                             ),
                             onPressed: () => setState(() => obscure = !obscure),
                           ),

@@ -14,6 +14,8 @@ Aplikasi Flutter untuk mengelola data backend CodeIgniter 4 dari ponsel Android.
 | Penyedia | Nama operator, moda, dan koordinat opsional |
 | Jadwal | Penyedia, lokasi asal dan tujuan opsional, rentang jam berlaku, serta tarif per kilometer |
 
+Pada formulir **Tambah lokasi** atau **Ubah lokasi**, ketuk peta, geser pin, atau pilih **Pakai GPS saya** untuk mengisi lintang dan bujur. Saat memakai GPS, izinkan akses lokasi selama aplikasi digunakan. Koordinat juga dapat diketik langsung. Tekan **Simpan** untuk mengirim titik yang dipilih.
+
 Untuk database kosong, tambahkan moda sebelum membuat penyedia. Isi dua lokasi dan hubungkan keduanya pada jadwal agar rute dapat ditemukan di kalkulator tarif penumpang. Rentang jam dapat melintasi tengah malam. Backend menolak penghapusan lokasi yang masih dipakai jadwal. Menghapus penyedia turut menghapus jadwal miliknya. [Skema dan relasi](../transport-aplication/docs/erd.dbml)
 
 ## Menjalankan di Android

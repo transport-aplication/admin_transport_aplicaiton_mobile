@@ -50,6 +50,15 @@ void main() {
     await tester.pumpWidget(AdminApp(api: api));
     await tester.enterText(find.byType(TextFormField).first, 'operator');
     await tester.enterText(find.byType(TextFormField).last, 'uji');
+    final passwordField = find.byType(EditableText).last;
+    expect(tester.widget<EditableText>(passwordField).obscureText, isTrue);
+    await tester.tap(find.byIcon(Icons.visibility_off_outlined));
+    await tester.pump();
+    expect(tester.widget<EditableText>(passwordField).obscureText, isFalse);
+    expect(tester.widget<EditableText>(passwordField).controller.text, 'uji');
+    await tester.tap(find.byIcon(Icons.visibility_outlined));
+    await tester.pump();
+    expect(tester.widget<EditableText>(passwordField).obscureText, isTrue);
     await tester.tap(find.text('Masuk'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Moda'));

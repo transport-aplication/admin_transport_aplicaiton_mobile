@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'admin_api.dart';
+import 'location_picker.dart';
 import 'presentation.dart';
 import 'transport.dart';
 
@@ -26,6 +27,7 @@ class _EditorScreenState extends State<EditorScreen> {
       loadReferences();
   String? error;
   bool saving = false;
+  bool locating = false;
 
   Future<Map<Resource, List<TransportRecord>>> loadReferences() async {
     final entries = await Future.wait(
@@ -202,6 +204,11 @@ class _EditorScreenState extends State<EditorScreen> {
           choice('tipe_lokasi', 'Tipe lokasi', {
             for (final type in locationTypes) type: capitalize(type),
           }, initial: 'terminal'),
+          LocationPicker(
+            latitude: input('latitude'),
+            longitude: input('longitude'),
+            onLocating: (busy) => setState(() => locating = busy),
+          ),
           numberInput('latitude', 'Lintang'),
           numberInput('longitude', 'Bujur'),
         ];
@@ -235,7 +242,7 @@ class _EditorScreenState extends State<EditorScreen> {
   }
 
   Future<void> submit() async {
-    if (saving || !form.currentState!.validate()) return;
+    if (saving || locating || !form.currentState!.validate()) return;
     form.currentState!.save();
     FocusScope.of(context).unfocus();
     final body = <String, dynamic>{};
@@ -371,7 +378,7 @@ class _EditorScreenState extends State<EditorScreen> {
                         const SizedBox(height: 12),
                       ],
                       FilledButton.icon(
-                        onPressed: saving ? null : submit,
+                        onPressed: saving || locating ? null : submit,
                         icon: const Icon(Icons.check),
                         label: Text(saving ? 'Menyimpan…' : 'Simpan'),
                       ),
